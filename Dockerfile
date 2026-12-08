@@ -18,6 +18,7 @@ ARG EXPAT_SHA256=61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542f
 ARG PYTHON_VERSION=3.13.18
 ARG PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68
 COPY build/build-pyexpat.sh /build-pyexpat.sh
+COPY build/expat-patches /expat-patches
 COPY build/python-patches /python-patches
 RUN sh /build-pyexpat.sh
 

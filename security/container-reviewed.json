@@ -269,9 +269,12 @@
     }
   ],
   "configuration_sha256": {
-    "Dockerfile": "e48d964c8e61433d945cffc8581fee25ce84f18d771f4e95efe4dbfd71152237",
+    "Dockerfile": "6d1cf2c330286bc8b63c9ef749ee424a084336bf3d5dbb69181aae42167c34af",
     "build/build-ffmpeg.sh": "6b27a3ed1809756381bb9796b0dba9cad820edeb02b94689dda41a1fd510a29f",
-    "build/build-pyexpat.sh": "2a203e2c6ff7cbc5a5b08838cef17fa21e5a7aa49d2e703831d3bc2e11024031",
+    "build/build-pyexpat.sh": "bd28bcd5bca33844ab26ed4d0c1cb3b90302a02e35320f490b19dea14099edb2",
+    "build/expat-patches/cve-2026-137992.patch": "b5f49a57fcf1b3060f366ad0b5303a96947a8f8041845e277a92863f8b9b6aaa",
+    "build/expat-patches/cve-2026-139881.patch": "c905265145ef5103c182aaac25a987cf6e2773baf86155889090dc9f8b15ec43",
+    "build/expat-patches/cve-2026-141595.patch": "07064dd6ed703f1acc358d7f56d7d923e3841bfb1fe3a82ae687d7d31843346a",
     "build/patches/ffmpeg-pssh-limit.patch": "35bf8624ed2accea6cd23f3bb571df7d2e7920d1257f07cedc2aced29dd32a64",
     "build/python-patches/cookiejar-policy.patch": "22c7da666f08de081ef558c819c1d39531ab5cc8844fb21eca26c44b6301926f",
     "build/python-patches/python-http-framing-1-validation.patch": "7f5957ed856cd376b1116f8b740556c28ae61334714e46e631314a7e09e5cc47",

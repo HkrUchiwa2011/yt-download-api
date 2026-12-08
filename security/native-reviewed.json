@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-11-27",
+  "reviewed_on": "2026-12-08",
   "versions": {
     "ffmpeg": "9.1",
     "expat": "2.11.0",
@@ -515,6 +515,8 @@
         "CVE-2025-59734",
         "CVE-2025-63757",
         "CVE-2025-69693",
+        "CVE-2025-71475",
+        "CVE-2025-71476",
         "CVE-2025-7700",
         "CVE-2025-9951",
         "CVE-2026-107660",
@@ -699,7 +701,17 @@
         "CVE-2026-135744",
         "CVE-2026-135745",
         "CVE-2026-137076",
+        "CVE-2026-137905",
+        "CVE-2026-137906",
+        "CVE-2026-137907",
+        "CVE-2026-137908",
+        "CVE-2026-137909",
+        "CVE-2026-137910",
+        "CVE-2026-137911",
         "CVE-2026-13858",
+        "CVE-2026-144455",
+        "CVE-2026-144456",
+        "CVE-2026-145314",
         "CVE-2026-18393",
         "CVE-2026-28731",
         "CVE-2026-30754",
@@ -1502,6 +1514,11 @@
         "CVE-2026-124317",
         "CVE-2026-128241",
         "CVE-2026-134703",
+        "CVE-2026-137951",
+        "CVE-2026-137992",
+        "CVE-2026-139881",
+        "CVE-2026-141595",
+        "CVE-2026-141596",
         "CVE-2026-24515",
         "CVE-2026-25210",
         "CVE-2026-32776",
@@ -1534,6 +1551,22 @@
         "CVE-2025-66382": {
           "description_sha256": "9201590e212cb78dcacf732ec7be76778bb7430b6340f93b11fd30697cf327a6",
           "reason": "Upstream open; bounded XML child processes, not certified fixed"
+        },
+        "CVE-2026-137992": {
+          "description_sha256": "fb54e36866be67140059775ab41e9e7e10d8f953fcb2f4f53fc7ba361a1f9c94",
+          "reason": "Backported upstream libexpat PR 1537 to the supplied Expat 2.11.0 build"
+        },
+        "CVE-2026-139881": {
+          "description_sha256": "886240f4b64bee10bef74aac84037f664c02d5d77b166e7698dd3f57dae97d07",
+          "reason": "Backported upstream libexpat PR 1542 to the supplied Expat 2.11.0 build"
+        },
+        "CVE-2026-141595": {
+          "description_sha256": "760bde700dbf69930fb4280abaaf8ce93d9bbc4c5b6e6442db5eb4a0489adf1e",
+          "reason": "Backported upstream libexpat PR 1535 to the supplied Expat 2.11.0 build"
+        },
+        "CVE-2026-141596": {
+          "description_sha256": "b73ed85feff322f30cd2c1bb53bbe76efef8917f0437b845729b41653881d5ca",
+          "reason": "Requires resumable parser suspension. CPython uses XML_StopParser only for non-resumable aborts"
         }
       }
     },
@@ -1623,5 +1656,5 @@
       "open": {}
     }
   },
-  "expat_pending_issue_sha256": "048506b6eb52f75339d9ae0c4bea5440866449acef812bdf645db0e513bcd6e2"
+  "expat_pending_issue_sha256": "66dacadcfcccfa3e897876516102e6e2b40585dba54c320d30ff099e76eed065"
 }

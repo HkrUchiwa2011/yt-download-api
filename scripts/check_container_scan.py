@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def configuration_files(root):
     names = {"Dockerfile", "compose.yaml", "build/build-ffmpeg.sh", "build/build-pyexpat.sh"}
-    for directory in ("build/patches", "build/python-patches"):
+    for directory in ("build/patches", "build/expat-patches", "build/python-patches"):
         names.update(
             path.relative_to(root).as_posix() for path in (root / directory).glob("*.patch")
         )

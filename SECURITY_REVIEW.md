@@ -1,5 +1,14 @@
 # Local security review — 2026-11-13
 
+## Follow-up — 2026-12-08
+
+- Python audits flagged the development-only dependency `filelock` 4.2.10.
+  The lockfile and development requirements now select 4.3.0.
+- The three Expat backports cover attribute processing and entropy fallback.
+  FFmpeg 9.1 and the enabled component inventory cover the new FFmpeg advisories.
+  An Expat report dated December 4 awaits upstream validation and public details.
+  [Native advisory triage](security/native-triage-2026-12-08.md)
+
 ## Follow-up — 2026-11-27
 
 - The runtime installs Debian's patched libzstd1 for CVE-2026-124851 and retains the patched zlib1g for CVE-2026-85091.

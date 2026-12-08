@@ -12,8 +12,9 @@ from scripts.check_native_updates import changes, digest, fetch, release_changes
 
 
 @pytest.mark.parametrize("change", ["add", "remove", "modify"])
-def test_container_gate_rejects_unreviewed_patch_inventory_changes(tmp_path, change):
-    directory = tmp_path / "build/python-patches"
+@pytest.mark.parametrize("patch_dir", ["build/python-patches", "build/expat-patches"])
+def test_container_gate_rejects_unreviewed_patch_inventory_changes(tmp_path, change, patch_dir):
+    directory = tmp_path / patch_dir
     directory.mkdir(parents=True)
     patch = directory / "reviewed.patch"
     patch.write_text("reviewed fix")
