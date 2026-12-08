@@ -21,6 +21,9 @@ done
 mkdir -p /native-stdlib/http
 cp /tmp/python/Lib/http/cookiejar.py /tmp/python/Lib/http/client.py /native-stdlib/http/
 cd /tmp/expat
+for fix in /expat-patches/*.patch; do
+    patch -p2 --fuzz=0 --batch < "$fix"
+done
 ./configure --prefix=/opt/expat --disable-static --without-examples --without-tests --without-xmlwf --without-docbook
 make -j2
 make install
@@ -29,6 +32,7 @@ cp COPYING /opt/expat/share/licenses/
 printf 'Expat %s\nSource: https://github.com/libexpat/libexpat/releases\nSHA256: %s\nCPython extension source: https://www.python.org/ftp/python/%s/Python-%s.tar.xz\nSHA256: %s\n' \
     "$EXPAT_VERSION" "$EXPAT_SHA256" "$PYTHON_VERSION" "$PYTHON_VERSION" "$PYTHON_SHA256" > /opt/expat/share/SOURCE.txt
 cp /tmp/python/LICENSE /opt/expat/share/licenses/CPython-LICENSE
+cp -r /expat-patches /opt/expat/share/expat-patches
 cp -r /python-patches /opt/expat/share/python-patches
 cc -shared -fPIC $(python3-config --cflags) -DPy_BUILD_CORE_MODULE \
     -I/tmp/python/Include/internal -I/tmp/python/Modules -I/tmp/expat -I/opt/expat/include \

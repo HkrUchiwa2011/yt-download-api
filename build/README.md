@@ -61,6 +61,13 @@ version and an ElementTree parse. Sources and licenses are recorded in
 `/opt/expat/share`. Changing the Python base version requires updating the
 matching source version/digest and extension destination together.
 
+The build applies the upstream Expat fixes for duplicate attribute declarations,
+per-element attribute processing and short reads from the entropy device.
+The library patches are shipped in `/opt/expat/share/expat-patches`.
+[CVE-2026-137992](https://github.com/libexpat/libexpat/commit/ae1ada35c87169f48202ac37b007c27c92cc5a61)
+[CVE-2026-139881](https://github.com/libexpat/libexpat/commit/506dc1424afcfea4837f3b402aa9de0ce44e08b4)
+[CVE-2026-141595](https://github.com/libexpat/libexpat/commit/d6febd894fd9e1df62af203d16bd478f7e7e50b4)
+
 The supplied Python 3.13.18 library also includes a targeted `http.cookiejar`
 backport for CVE-2026-124249. It checks cookie policy before an expired cookie
 may remove an existing one. The patch comes from CPython's 3.13 proposal
