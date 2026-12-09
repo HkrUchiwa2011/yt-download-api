@@ -3,7 +3,11 @@ set -eu
 
 # CPython bundles Expat. Rebuild only its matching extension against the fixed
 # shared library; _elementtree uses the same parser through pyexpat's C API.
-test "$(python -c 'import platform; print(platform.python_version())')" = "$PYTHON_VERSION"
+installed_python="$(python -c 'import platform; print(platform.python_version())')"
+if [ "$installed_python" != "$PYTHON_VERSION" ]; then
+    printf 'Expected CPython %s, found %s\n' "$PYTHON_VERSION" "$installed_python" >&2
+    exit 1
+fi
 curl --fail --show-error --location --proto '=https' --tlsv1.2 \
     "https://github.com/libexpat/libexpat/releases/download/R_$(printf '%s' "$EXPAT_VERSION" | tr . _)/expat-${EXPAT_VERSION}.tar.xz" \
     -o /tmp/expat.tar.xz
@@ -18,8 +22,8 @@ tar -xf /tmp/python.tar.xz -C /tmp/python --strip-components=1
 for fix in /python-patches/*.patch; do
     patch -p1 --fuzz=0 --batch -d /tmp/python < "$fix"
 done
-mkdir -p /native-stdlib/http
-cp /tmp/python/Lib/http/cookiejar.py /tmp/python/Lib/http/client.py /native-stdlib/http/
+mkdir -p /native-stdlib
+cp /tmp/python/Lib/ssl.py /native-stdlib/
 cd /tmp/expat
 for fix in /expat-patches/*.patch; do
     patch -p2 --fuzz=0 --batch < "$fix"

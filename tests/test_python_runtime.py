@@ -2,9 +2,11 @@
 
 import io
 import os
+import ssl
 from email.message import Message
 from http.client import HTTPResponse, IncompleteRead
 from http.cookiejar import CookieJar, DefaultCookiePolicy
+from unittest.mock import Mock
 from urllib.request import Request
 
 import pytest
@@ -111,3 +113,18 @@ def test_expired_cookie_obeys_blocked_domain_policy():
     jar.set_policy(DefaultCookiePolicy())
     extract(jar, "https://www.victim.test/", "session=x; Domain=.victim.test; Path=/; Max-Age=0")
     assert len(jar) == 0
+
+
+def test_get_server_certificate_checks_hostname_with_a_custom_ca(monkeypatch):
+    create_context = Mock(side_effect=RuntimeError("TLS context intercepted"))
+    monkeypatch.setattr(ssl, "_create_stdlib_context", create_context)
+
+    with pytest.raises(RuntimeError, match="TLS context intercepted"):
+        ssl.get_server_certificate(("example.test", 443), ca_certs="test-ca.pem")
+
+    create_context.assert_called_once_with(
+        ssl.PROTOCOL_TLS_CLIENT,
+        cert_reqs=ssl.CERT_REQUIRED,
+        check_hostname=True,
+        cafile="test-ca.pem",
+    )
