@@ -1,5 +1,15 @@
 # Local security review — 2026-11-13
 
+## Follow-up — 2026-12-09
+
+- CPython 3.15.3 includes the cookie policy and HTTP framing fixes previously
+  carried as patches. Its Docker image uses the matching extension path and
+  source digest. PyYAML 6.0.4 provides Python 3.15 wheels for Linux amd64 and arm64.
+- Debian's Python 3.15 feed has one open advisory. The supplied image backports
+  the upstream hostname-verification fix for `ssl.get_server_certificate()`,
+  which redis-py can use with OCSP enabled.
+  [CVE-2026-19552 fix](https://github.com/python/cpython/commit/8dde46eaa6baf5f027a7234845b20d50b509624e)
+
 ## Follow-up — 2026-12-08
 
 - Python audits flagged the development-only dependency `filelock` 4.2.10.

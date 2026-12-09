@@ -47,17 +47,16 @@ Application code remains MIT; these components retain their own licenses.
 When distributing binaries, provide corresponding sources and patches as
 required by those licenses.
 
-## Expat 2.11.0 and CPython 3.13.18
+## Expat 2.11.0 and CPython 3.15.3
 
-The Python base image embeds Expat 2.9.0 in `pyexpat`; package-only scans do
-not inventory it. Version 2.10.0 fixes CVE-2026-113351, CVE-2026-115506,
-CVE-2026-117610 and CVE-2026-118370. Expat 2.11.0 also includes fixes for
-CVE-2026-124317, CVE-2026-128241 and CVE-2026-134703 (see its [release notes](https://github.com/libexpat/libexpat/releases/tag/R_2_11_0)).
+CPython bundles Expat 2.11.0. That Expat release fixes CVE-2026-124317,
+CVE-2026-128241 and CVE-2026-134703. The build uses a shared copy with the
+additional fixes below. [Expat release notes](https://github.com/libexpat/libexpat/releases/tag/R_2_11_0)
 
 `build-pyexpat.sh` rebuilds the matching CPython extension against a shared
 Expat 2.11.0 library. `_elementtree` uses that same parser via the C API.
 The build verifies the base Python version, source digests, loaded parser
-version and an ElementTree parse. Sources and licenses are recorded in
+version, shared-library path and an ElementTree parse. Sources and licenses are recorded in
 `/opt/expat/share`. Changing the Python base version requires updating the
 matching source version/digest and extension destination together.
 
@@ -68,24 +67,14 @@ The library patches are shipped in `/opt/expat/share/expat-patches`.
 [CVE-2026-139881](https://github.com/libexpat/libexpat/commit/506dc1424afcfea4837f3b402aa9de0ce44e08b4)
 [CVE-2026-141595](https://github.com/libexpat/libexpat/commit/d6febd894fd9e1df62af203d16bd478f7e7e50b4)
 
-The supplied Python 3.13.18 library also includes a targeted `http.cookiejar`
-backport for CVE-2026-124249. It checks cookie policy before an expired cookie
-may remove an existing one. The patch comes from CPython's 3.13 proposal
-https://github.com/python/cpython/pull/161581 at commit
-`76a88d2e4d8c86af4cd2fdde2284a0bc1c3e4f26`; it is not yet in the selected release.
-The modified library and patch provenance are shipped in the runtime; domain,
-path and blocked-domain regressions run in the Docker test target. Remove the
-backport once the selected upstream release includes the fix.
+CPython 3.15.3 includes the cookie policy fix for CVE-2026-124249 and the
+HTTP framing fixes for CVE-2026-103995. The Docker tests cover the cookie
+policy and valid HTTP framing whitespace.
 
-`http.client` also includes CVE-2026-103995's framing fix from CPython commits
-[`2eb2af805c156ca52b316bb4ced5e0ab3971d0ae`](https://github.com/python/cpython/commit/2eb2af805c156ca52b316bb4ced5e0ab3971d0ae)
-and [`9f52b443c002cccfb54bda0706a9276b6b4a109d`](https://github.com/python/cpython/commit/9f52b443c002cccfb54bda0706a9276b6b4a109d).
-They validate chunk sizes and Content-Length before integer conversion, while
-preserving valid optional whitespace around Content-Length. Only library diffs
-are backported; Docker regressions exercise malformed and valid framing without
-network access. Both library patches and CPython's license ship with the runtime.
-An installation outside this image must update or patch its own Python runtime;
-these backports do not change a host's standard library or the SDK's interpreter.
+The build also applies upstream hostname verification for
+`ssl.get_server_certificate()` when a custom CA bundle is provided. The
+patched `ssl.py` ships in the runtime and the patch is recorded in
+`/opt/expat/share/python-patches`. [CVE-2026-19552 fix](https://github.com/python/cpython/commit/8dde46eaa6baf5f027a7234845b20d50b509624e)
 
 Source-built components must be reviewed separately from Debian package scan
 results. A scanner failing to inventory a binary does not establish that it

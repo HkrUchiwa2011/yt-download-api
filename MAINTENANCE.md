@@ -53,9 +53,8 @@ check that the schedule remains enabled during inactive periods.
 ## Native runtime changes
 
 Python image updates must match `PYTHON_VERSION`, its source hash and the
-extension location in Dockerfile. Review the cookie policy and HTTP framing
-backports and remove them only once the selected upstream version includes
-the fixes, including framing whitespace compatibility. FFmpeg/Expat
+extension location in Dockerfile. Check the standard-library regressions and
+the applicable Debian Python advisory series when updating the base. FFmpeg/Expat
 updates need verified source hashes, patch review and the complete container
 tests; see [build/README.md](build/README.md).
 
