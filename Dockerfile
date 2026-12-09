@@ -38,6 +38,7 @@ COPY --from=xml-build /native-stdlib/ /usr/local/lib/python3.15/
 ENV PATH=/opt/ffmpeg/bin:$PATH
 ARG EXPAT_VERSION
 RUN test -n "$EXPAT_VERSION" && python -c "import pyexpat, xml.etree.ElementTree as E; assert pyexpat.EXPAT_VERSION == 'expat_${EXPAT_VERSION}'; assert E.fromstring('<check/>').tag == 'check'"
+RUN ldd "$(python -c 'import pyexpat; print(pyexpat.__file__)')" | grep -F 'libexpat.so.1 => /opt/expat/lib/'
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir --require-hashes -r requirements.txt

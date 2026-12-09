@@ -269,7 +269,7 @@
     }
   ],
   "configuration_sha256": {
-    "Dockerfile": "0754107b733f99ef24178740b447e1afb78e45788df4fbd56070b514e4436b4e",
+    "Dockerfile": "ce9959abb0b2496c0c1c180059e1832e3f3a607c59a164952fffaeeb40f5046d",
     "build/build-ffmpeg.sh": "6b27a3ed1809756381bb9796b0dba9cad820edeb02b94689dda41a1fd510a29f",
     "build/build-pyexpat.sh": "eafeffdec6e656dcc43e633cccb18116059a7993fb2387f56e8436f19eb5f8d4",
     "build/expat-patches/cve-2026-137992.patch": "b5f49a57fcf1b3060f366ad0b5303a96947a8f8041845e277a92863f8b9b6aaa",

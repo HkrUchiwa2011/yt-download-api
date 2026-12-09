@@ -56,7 +56,7 @@ additional fixes below. [Expat release notes](https://github.com/libexpat/libexp
 `build-pyexpat.sh` rebuilds the matching CPython extension against a shared
 Expat 2.11.0 library. `_elementtree` uses that same parser via the C API.
 The build verifies the base Python version, source digests, loaded parser
-version and an ElementTree parse. Sources and licenses are recorded in
+version, shared-library path and an ElementTree parse. Sources and licenses are recorded in
 `/opt/expat/share`. Changing the Python base version requires updating the
 matching source version/digest and extension destination together.
 
