@@ -22,8 +22,9 @@ tar -xf /tmp/python.tar.xz -C /tmp/python --strip-components=1
 for fix in /python-patches/*.patch; do
     patch -p1 --fuzz=0 --batch -d /tmp/python < "$fix"
 done
-mkdir -p /native-stdlib
+mkdir -p /native-stdlib/http
 cp /tmp/python/Lib/ssl.py /native-stdlib/
+cp /tmp/python/Lib/http/client.py /native-stdlib/http/
 cd /tmp/expat
 for fix in /expat-patches/*.patch; do
     patch -p2 --fuzz=0 --batch < "$fix"

@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-09",
+  "reviewed_on": "2026-12-15",
   "versions": {
     "ffmpeg": "9.1",
     "expat": "2.11.0",
@@ -712,6 +712,36 @@
         "CVE-2026-144455",
         "CVE-2026-144456",
         "CVE-2026-145314",
+        "CVE-2026-150003",
+        "CVE-2026-150646",
+        "CVE-2026-151018",
+        "CVE-2026-151019",
+        "CVE-2026-151020",
+        "CVE-2026-151021",
+        "CVE-2026-151022",
+        "CVE-2026-151023",
+        "CVE-2026-151024",
+        "CVE-2026-151025",
+        "CVE-2026-151026",
+        "CVE-2026-151027",
+        "CVE-2026-151028",
+        "CVE-2026-151029",
+        "CVE-2026-151030",
+        "CVE-2026-151031",
+        "CVE-2026-151032",
+        "CVE-2026-151033",
+        "CVE-2026-151034",
+        "CVE-2026-151035",
+        "CVE-2026-151036",
+        "CVE-2026-151037",
+        "CVE-2026-151038",
+        "CVE-2026-151039",
+        "CVE-2026-151040",
+        "CVE-2026-151041",
+        "CVE-2026-151042",
+        "CVE-2026-151043",
+        "CVE-2026-151044",
+        "CVE-2026-151045",
         "CVE-2026-18393",
         "CVE-2026-28731",
         "CVE-2026-30754",
@@ -1458,6 +1488,126 @@
         "CVE-2026-137076": {
           "description_sha256": "44e072a31b62a264e9bdd53fc615a14e355438871fe667cc1e27008892f19396",
           "reason": "The API uses a fresh FFmpeg process per invocation and never reuses decoder contexts between jobs"
+        },
+        "CVE-2026-150003": {
+          "description_sha256": "833d3b7172cfb316c70e5bb714c8ed72af19040036711531b1f54a6aaac2df23",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-150646": {
+          "description_sha256": "4f8f63531ce9f6de67aed5b2ea4014e87d8c0168eea5f5ff61b7ae839a582719",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151018": {
+          "description_sha256": "c8d4dd05cc9f4c03c65ff1cef05fa26dd01490e1e91768de770717e5c28fb0a0",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151019": {
+          "description_sha256": "5b0c54a2ccb7840226b4263ef572c35ec0bdb125ba24f88ecd893361f91158b3",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151020": {
+          "description_sha256": "c7502283d7577be65d19d95dced0f1b5a7b6bcde79fa24b223acf357acfdf6e2",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151021": {
+          "description_sha256": "48a06e7f06ad8141784ba428dd9e6a068500e4342eaae3781783f5486e69967b",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151022": {
+          "description_sha256": "4630562096fdc623b1e224edbc5c3e80512e05cafd7ecb41d7cce1defbdcbd85",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151023": {
+          "description_sha256": "0fa56c60172d745f8f21f3c5ed5726660f0aee1a293a19bccc8ce9463335bb2e",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151024": {
+          "description_sha256": "87cf2e86b5a4b1ecff037881eb4b5df8fb7b5477ec0c47bd3c2b724e81780004",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151025": {
+          "description_sha256": "60f0594669e7e1fc20274a476a3576e9bffbed7d7eb27d724cfe102dcc80b3d9",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151026": {
+          "description_sha256": "cc5c53fe5dc94532c3393a99e5b029ebf996475363e308eec666c6ea3e15e25b",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151027": {
+          "description_sha256": "be06a4335b21f3a11a3781e539b3563cf460bafc6e78cf9b8bf16950b47707de",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151028": {
+          "description_sha256": "3291d1358f1a15d9b564c5e4d656763ef5325596dc4d4808c6ef904f28637028",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151029": {
+          "description_sha256": "a9e3ac6c7c9974e06e7c86e300697b4a55bda199b5e55bdb794b04a93099f2fc",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151030": {
+          "description_sha256": "2c986a178b7f413cae5593a7f89c6fb139ef6d9d85dc5d97d058a6fa66b8dbd3",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151031": {
+          "description_sha256": "dd76c8f77ed293580e12dbed6f8b11bbb11c052073de395b998dd4bf5d02d443",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151032": {
+          "description_sha256": "060f54c5575d798e71c49bb0dd0ce560401433587885c29e4489ad0607f4529d",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151033": {
+          "description_sha256": "a4d229cabb792c5e5385900b0fabb1b3cf98b3940a2e7d0200a55b551caff11d",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151034": {
+          "description_sha256": "0cb6357363a39c42ea39003989822c8cd3c813db45eb9b9e6f2e887c0698d70f",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151035": {
+          "description_sha256": "2837f90918fd11937b076ab10c7f1071421fef12b35357517526e106d97122af",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151036": {
+          "description_sha256": "149e0bc7904672c51c13dc54b519559d1cef1192fa911752fee62dab315622c2",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151037": {
+          "description_sha256": "d1211e75a1bc3f4d1f15028531183129d56283d55ccf698b7c26a148b45c2547",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151038": {
+          "description_sha256": "3edf70f51aaea326f197e8f30e68a2c535047d71b7277e0af2cbc3c3531ce6eb",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151039": {
+          "description_sha256": "33e7d63412e817cac55d92d893ed9e4b0ebd5956c4692e9784b6a2662eea9535",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151040": {
+          "description_sha256": "6a09d1af9724e856015ea427d0e835695333a8fc3f4a12f8f78c50b2a231639d",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151041": {
+          "description_sha256": "9ccad6364d03943ddcd77634ee4e76fc36685fcb6ed840a0074cf0ebe4cf3320",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151042": {
+          "description_sha256": "0e106c2e30c8e394acd6bc1b3091b8368790ec2e126a2ef7b2971d5717b34a9c",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151043": {
+          "description_sha256": "06fc478d45309b2f12a1e4d107c6f92159cf0aa0f99fc5a43d26c7327be926c0",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151044": {
+          "description_sha256": "2ff4bdcb71e2601a40f21b03b65ed085e478149a19c377372bdc6d86615c3dbf",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
+        },
+        "CVE-2026-151045": {
+          "description_sha256": "7b1d303907fd5369915c273ee3089c930fdde7825c133940985611dfbb379a3e",
+          "reason": "The affected libswscale library is disabled. The image also compiles only the explicit filter allowlist in build/build-ffmpeg.sh, which excludes the affected filters."
         }
       }
     },
@@ -1581,6 +1731,7 @@
         "CVE-2026-116566",
         "CVE-2026-12345",
         "CVE-2026-124249",
+        "CVE-2026-147483",
         "CVE-2026-15310",
         "CVE-2026-15806",
         "CVE-2026-16052",
@@ -1596,9 +1747,13 @@
         "CVE-2026-19552": {
           "description_sha256": "f9cef894156939f6077917adcb481e6a5d8bfbaa5f64aecc69b72378044f559a",
           "reason": "The supplied CPython 3.15.3 runtime applies upstream commit 8dde46eaa6baf5f027a7234845b20d50b509624e"
+        },
+        "CVE-2026-147483": {
+          "description_sha256": "22c0b1880f770fa656c71091d4075d10862e909d8134296377e4004ae5fed986",
+          "reason": "The supplied CPython 3.15.3 runtime applies the upstream fix from CPython commit 04a2d78c194449a288525b58f071756d183ac625."
         }
       }
     }
   },
-  "expat_pending_issue_sha256": "66dacadcfcccfa3e897876516102e6e2b40585dba54c320d30ff099e76eed065"
+  "expat_pending_issue_sha256": "3db01db64667ad33630eb2256562ef5bcadb45e2de7bafe1ab1c953ec78e9107"
 }

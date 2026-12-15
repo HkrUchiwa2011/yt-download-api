@@ -4,7 +4,7 @@ import io
 import os
 import ssl
 from email.message import Message
-from http.client import HTTPResponse, IncompleteRead
+from http.client import HTTPException, HTTPResponse, IncompleteRead
 from http.cookiejar import CookieJar, DefaultCookiePolicy
 from unittest.mock import Mock
 from urllib.request import Request
@@ -68,6 +68,30 @@ def test_valid_content_length_preserves_persistent_connection_framing(length):
         assert response.length == 7
         assert not response.will_close
         assert response.read() == b"Hello\r\n"
+
+
+@pytest.mark.parametrize(
+    "headers",
+    [
+        b"Content-Length: 6\r\nContent-Length: 7",
+        b"Content-Length: 6, 7",
+    ],
+)
+def test_conflicting_content_lengths_are_rejected(headers):
+    socket = MemorySocket(b"HTTP/1.1 200 OK\r\n" + headers + b"\r\n\r\nbody\r\n")
+    with HTTPResponse(socket, method="GET") as response:
+        with pytest.raises(HTTPException, match="conflicting Content-Length"):
+            response.begin()
+
+
+def test_matching_repeated_content_lengths_are_accepted():
+    socket = MemorySocket(
+        b"HTTP/1.1 200 OK\r\nContent-Length: 6\r\nContent-Length: 6\r\n\r\nbody\r\n"
+    )
+    with HTTPResponse(socket, method="GET") as response:
+        response.begin()
+        assert response.length == 6
+        assert response.read() == b"body\r\n"
 
 
 class CookieResponse:
