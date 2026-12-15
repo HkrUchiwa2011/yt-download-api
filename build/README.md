@@ -70,6 +70,10 @@ The library patches are shipped in `/opt/expat/share/expat-patches`.
 CPython 3.15.3 includes the cookie policy fix for CVE-2026-124249 and the
 HTTP framing fixes for CVE-2026-103995. The Docker tests cover the cookie
 policy and valid HTTP framing whitespace.
+The build also backports CPython commit
+`04a2d78c194449a288525b58f071756d183ac625` for CVE-2026-147483. The Docker
+tests verify that conflicting `Content-Length` values are rejected while
+matching repeated values remain valid.
 
 The build also applies upstream hostname verification for
 `ssl.get_server_certificate()` when a custom CA bundle is provided. The

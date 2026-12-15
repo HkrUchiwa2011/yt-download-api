@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-11-27",
+  "reviewed_on": "2026-12-15",
   "scope": "Supplied non-root Compose runtime; see SECURITY_REVIEW.md",
   "findings": [
     {
@@ -271,11 +271,12 @@
   "configuration_sha256": {
     "Dockerfile": "ce9959abb0b2496c0c1c180059e1832e3f3a607c59a164952fffaeeb40f5046d",
     "build/build-ffmpeg.sh": "6b27a3ed1809756381bb9796b0dba9cad820edeb02b94689dda41a1fd510a29f",
-    "build/build-pyexpat.sh": "eafeffdec6e656dcc43e633cccb18116059a7993fb2387f56e8436f19eb5f8d4",
+    "build/build-pyexpat.sh": "96b6fb88cb6887f12f96cc7d3a25d73ddbc44816b2035d1b3d1aeae34156da0c",
     "build/expat-patches/cve-2026-137992.patch": "b5f49a57fcf1b3060f366ad0b5303a96947a8f8041845e277a92863f8b9b6aaa",
     "build/expat-patches/cve-2026-139881.patch": "c905265145ef5103c182aaac25a987cf6e2773baf86155889090dc9f8b15ec43",
     "build/expat-patches/cve-2026-141595.patch": "07064dd6ed703f1acc358d7f56d7d923e3841bfb1fe3a82ae687d7d31843346a",
     "build/patches/ffmpeg-pssh-limit.patch": "35bf8624ed2accea6cd23f3bb571df7d2e7920d1257f07cedc2aced29dd32a64",
+    "build/python-patches/CVE-2026-147483.patch": "b08f42adb19b2c5cf59df2ac9ac352cd20160b44b831937853eb3264ef22e7a4",
     "build/python-patches/ssl-get-server-certificate-hostname.patch": "bd529dce23816b98a97333c5d42cc1a38b7cb0faebec1488cb2ad8f688248e50",
     "compose.yaml": "44b7274d0e163b8ae05c942e2e42ab63c5aaa1ab90d3a9a5fc00cd65bd106611"
   }
