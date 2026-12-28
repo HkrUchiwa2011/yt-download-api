@@ -1,6 +1,6 @@
 ARG EXPAT_VERSION=2.11.0
 
-FROM python:3.15.3-slim-trixie@sha256:3d798c82cc312c95993cb79b1b22b02c838fc5fa6f43beb5cffe75d067cadc4e AS media-build
+FROM python:3.15.3-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS media-build
 
 ARG FFMPEG_VERSION=9.1
 ARG FFMPEG_SHA256=1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
@@ -22,7 +22,7 @@ COPY build/expat-patches /expat-patches
 COPY build/python-patches /python-patches
 RUN sh /build-pyexpat.sh
 
-FROM python:3.15.3-slim-trixie@sha256:3d798c82cc312c95993cb79b1b22b02c838fc5fa6f43beb5cffe75d067cadc4e AS dependencies
+FROM python:3.15.3-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS dependencies
 
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1 TMPDIR=/tmp/runtime DENO_DIR=/tmp/runtime/deno
 ARG ZLIB_VERSION=1:1.3.dfsg+really1.3.1-1+deb13u1
